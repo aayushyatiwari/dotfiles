@@ -125,3 +125,6 @@ new_contest() {
 
 # openvpn
 alias open_vpn="~/.secrets/vpn/open_vpn.sh"
+
+# dsalog - DSA thought logger
+alias dsalog="python3 ~/code/dsalogger/dsalog.py"

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Posture break reminder. Run from cron every 60 min.
+# Picks one concrete action so the notification asks you to *do* something.
+
+actions=(
+  "Stand up and stretch."
+  "Sit up straight. Shoulders back."
+  "Walk around for a minute. Get water."
+  "Look away from the screen for 20 seconds."
+  "Roll your shoulders a few times."
+)
+
+export DISPLAY="${DISPLAY:-:0}"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=/run/user/$(id -u)/bus}"
+
+notify-send -u critical -a posture "Posture break" "${actions[RANDOM % ${#actions[@]}]}"
