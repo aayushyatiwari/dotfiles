@@ -7,10 +7,11 @@ general {
         color_degraded = "#FFAA00"
         color_bad = "#FF0000"
         separator = " | "
+        output_format = "i3bar"
 }
 
 order += "wireless wlp0s20f3"
-order += "read_file WIFI_MAC"
+# order += "read_file WIFI_MAC"
 order += "battery all"
 order += "disk /"
 order += "volume master"
@@ -21,12 +22,12 @@ wireless wlp0s20f3 {
         format_down = "WiFi: down"
 }
 
-read_file WIFI_MAC {
-        path = "/sys/class/net/wlp0s20f3/address"
-        format = "MAC: %content"
-        format_bad = "MAC: unavailable"
-        Max_characters = 17
-}
+# read_file WIFI_MAC {
+#         path = "/sys/class/net/wlp0s20f3/address"
+#         format = "MAC: %content"
+#         format_bad = "MAC: unavailable"
+#         max_characters = 17
+# }
 
 battery all {
         format = "%status %percentage"
@@ -47,5 +48,5 @@ volume master {
 }
 
 tztime local {
-        format = "%Y-%m-%d %H:%M:%S"
+        format = "%H:%M"
 }

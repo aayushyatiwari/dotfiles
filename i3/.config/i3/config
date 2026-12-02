@@ -162,5 +162,5 @@ bindsym $mod+Shift+minus move scratchpad
 bindsym $mod+minus scratchpad show
 
 bar {
-    status_command i3status -c ~/.config/i3status/config
+    status_command ~/.config/i3status/netspeed.sh
 }
